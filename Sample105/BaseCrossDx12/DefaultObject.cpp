@@ -19,33 +19,37 @@ namespace basecross
 
 	void DefaultObject::OnCreate()
 	{
-		m_Transform = GetComponent<Transform>();
-		m_Transform->SetPosition(m_Position);
-		m_Transform->SetRotation(m_Rotation);
-		m_Transform->SetScale(m_Scale);
+		// 基底クラスでTransformの取得と初期化を行う
+		BeseObject::OnCreate();
 
+		// 描画コンポーネントを作成して形状を設定する
 		m_draw = AddComponent<BcPNTStaticDraw>();
-
-
-
+		ApplyObjectMode();
 	}
 
-	void DefaultObject::OnUpdate(double elapsedTime)
+	void DefaultObject::ApplyObjectMode()
 	{
-		// Update logic can be added here if needed
+		if (!m_draw)
+		{
+			return;
+		}
 
 		switch (m_ObjectMode)
 		{
 		case ObjectMode::Cube:
 			m_draw->SetBaseMesh(L"DEFAULT_CUBE");
 			break;
+
 		case ObjectMode::Sphere:
 			m_draw->SetBaseMesh(L"DEFAULT_SPHERE");
 			break;
 		}
-
 	}
 
+	void DefaultObject::SetObjectMode(ObjectMode mode)
+	{
+		m_ObjectMode = mode;
+		ApplyObjectMode();
+	}
 }
 //end basecross
-
