@@ -79,8 +79,7 @@ namespace basecross
 	// 更新
 	void SettingManager::Update()
 	{
-		// オブジェクトの生成は、毎フレームの更新処理ではなく、
-		// エディタ操作や入力イベントから明示的に実行する。
+
 	}
 
 	// 破棄
