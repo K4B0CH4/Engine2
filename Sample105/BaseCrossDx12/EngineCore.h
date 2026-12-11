@@ -98,20 +98,18 @@ namespace basecross {
 		std::shared_ptr<T> GetScene() const
 		{
 			auto ptr = std::dynamic_pointer_cast<T>(m_SceneInterface);
+
 			if (!ptr)
 			{
-				std::wstring message = L"m_SceneInterfaceを";
-				message += Util::GetWSTypeName<T>();
-				message += L"型のシーンに型変換できません";
 				throw BaseException(
-					message,
-					L"if(!dynamic_pointer_cast<T>(m_SceneInterface))",
+					L"シーンを指定された型に変換できません",
+					L"if (!ptr)",
 					L"EngineCore::GetScene<T>()"
 				);
 			}
+
 			return ptr;
 		}
-
 		/*!
 		@brief アクティブなStageを設定
 		@param stage 設定するStage

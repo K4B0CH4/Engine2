@@ -425,3 +425,10 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+# Visual Studio generated temporary files
+**/Temp/
+
+# Visual Studio build outputs
+**/Debug/
+**/Release/
