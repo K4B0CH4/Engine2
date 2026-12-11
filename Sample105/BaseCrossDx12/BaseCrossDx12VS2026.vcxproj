@@ -120,8 +120,10 @@ xcopy /y /d "$(SolutionDir)..\Libs\Assimp\dlls\" "$(SolutionDir)$(Configuration)
     <ClInclude Include="BaseObject.h" />
     <ClInclude Include="Character.h" />
     <ClInclude Include="DefaultObject.h" />
+    <ClInclude Include="EditorManager.h" />
     <ClInclude Include="EngineCore.h" />
     <ClInclude Include="GameStage.h" />
+    <ClInclude Include="Hierarchy.h" />
     <ClInclude Include="MyCamera.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="Project.h" />
@@ -143,8 +145,10 @@ xcopy /y /d "$(SolutionDir)..\Libs\Assimp\dlls\" "$(SolutionDir)$(Configuration)
     <ClCompile Include="BaseObject.cpp" />
     <ClCompile Include="Character.cpp" />
     <ClCompile Include="DefaultObject.cpp" />
+    <ClCompile Include="EditorManager.cpp" />
     <ClCompile Include="EngineCore.cpp" />
     <ClCompile Include="GameStage.cpp" />
+    <ClCompile Include="Hierarchy.cpp" />
     <ClCompile Include="MyCamera.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="Scene.cpp" />

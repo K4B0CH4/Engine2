@@ -74,6 +74,7 @@ namespace basecross
 	void EngineCore::Initialize()
 	{
 		SettingManager::CreateSettingManager();
+		//EditorManager::GetEditorManager();
 		//SoundManager::CreateSoundManager();
 	}
 
@@ -81,6 +82,8 @@ namespace basecross
 	void EngineCore::Update()
 	{
 		SettingManager::GetSettingManager()->Update();
+		//EditorManager::GetEditorManager()->Update();
+
 		//SoundManager::GetSoundManager()->Update();
 
 	}
@@ -89,6 +92,7 @@ namespace basecross
 	void EngineCore::Discard()
 	{
 		SettingManager::DeleteSettingManager();
+		//EditorManager::DeleteEditorManager();
 		//SoundManager::DeleteSoundManager();
 	}
 
