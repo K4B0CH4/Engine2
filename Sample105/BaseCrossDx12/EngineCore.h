@@ -94,6 +94,11 @@ namespace basecross {
 		@tparam T シーンクラス
 		@return シーン
 		*/
+		/*!
+				@brief シーンの取得
+				@tparam T シーンクラス
+				@return シーン
+				*/
 		template<typename T>
 		std::shared_ptr<T> GetScene() const
 		{
@@ -110,6 +115,7 @@ namespace basecross {
 
 			return ptr;
 		}
+
 		/*!
 		@brief アクティブなStageを設定
 		@param stage 設定するStage

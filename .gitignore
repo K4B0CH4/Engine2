@@ -432,3 +432,5 @@ FodyWeavers.xsd
 # Visual Studio build outputs
 **/Debug/
 **/Release/
+
+**/Shader/

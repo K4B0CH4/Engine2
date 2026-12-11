@@ -7,6 +7,8 @@
 
 namespace basecross 
 {
+	class DefaultObject;
+
 	class ShapeInterface 
 	{
 	public:

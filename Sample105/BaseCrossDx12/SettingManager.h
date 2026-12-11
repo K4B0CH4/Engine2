@@ -8,6 +8,9 @@
 
 
 namespace basecross{
+
+	class DefaultObject;
+
 	class SettingManager
 	{
 	private:
@@ -22,7 +25,21 @@ namespace basecross{
 
 		std::shared_ptr<GameObject> m_Player;
 
+		bool m_TestObjectsCreated = false;
 	public:
+
+		// オブジェクトの種類
+		enum class ObjectType
+		{
+			Cube,
+			Sphere
+		};
+
+		// オブジェクト生成
+		std::shared_ptr<DefaultObject> CreateObject(
+			ObjectType type,
+			const Vec3& position
+		);
 
 		/*!
 		@brief	配置マネージャーを作成
