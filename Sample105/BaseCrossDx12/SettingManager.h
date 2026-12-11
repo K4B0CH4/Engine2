@@ -1,13 +1,15 @@
 /*!
 @file SettingManager.h
-@brief ”z’uƒ}ƒl[ƒWƒƒ[
+@brief é…ç½®ãƒãƒãƒ¼ã‚¸ãƒ£ãƒ¼
 */
 
 #pragma once
 #include "stdafx.h"
 
+namespace basecross
+{
+	class DefaultObject;
 
-namespace basecross{
 	class SettingManager
 	{
 	private:
@@ -23,53 +25,57 @@ namespace basecross{
 		std::shared_ptr<GameObject> m_Player;
 
 	public:
-
 		/*!
-		@brief	”z’uƒ}ƒl[ƒWƒƒ[‚ğì¬
-		@return ‚È‚µ
+		@brief é…ç½®ãƒãƒãƒ¼ã‚¸ãƒ£ãƒ¼ã‚’ä½œæˆ
+		@return é…ç½®ãƒãƒãƒ¼ã‚¸ãƒ£ãƒ¼
 		*/
 		static std::unique_ptr<SettingManager, SettingManagerDeleter>& CreateSettingManager();
 
 		/*!
-		@brief ”z’uƒ}ƒl[ƒWƒƒ[‚ğæ“¾
-		@return”z’uƒ}ƒl[ƒWƒƒ[
+		@brief é…ç½®ãƒãƒãƒ¼ã‚¸ãƒ£ãƒ¼ã‚’å–å¾—
+		@return é…ç½®ãƒãƒãƒ¼ã‚¸ãƒ£ãƒ¼
 		*/
 		static std::unique_ptr<SettingManager, SettingManagerDeleter>& GetSettingManager();
 
 		/*!
-		@brief ”z’uƒ}ƒl[ƒWƒƒ[‚ğíœ
-		@return ‚È‚µ
+		@brief é…ç½®ãƒãƒãƒ¼ã‚¸ãƒ£ãƒ¼ã‚’å‰Šé™¤
+		@return ãªã—
 		*/
 		static void DeleteSettingManager();
 
 		/*!
-		@brief ”z’uƒ}ƒl[ƒWƒƒ[‚ğ‰Šú‰»
-		@return ‚È‚µ
+		@brief é…ç½®ãƒãƒãƒ¼ã‚¸ãƒ£ãƒ¼ã‚’åˆæœŸåŒ–
+		@return ãªã—
 		*/
 		void Initialize();
 
 		/*!
-		@brief ”z’uƒ}ƒl[ƒWƒƒ[‚ğXV
-		@return ‚È‚µ
+		@brief é…ç½®ãƒãƒãƒ¼ã‚¸ãƒ£ãƒ¼ã‚’æ›´æ–°
+		@return ãªã—
 		*/
 		void Update();
 
 		/*!
-		@brief ”z’uƒ}ƒl[ƒWƒƒ[‚ğ”jŠü
-		@return ‚È‚µ
+		@brief æŒ‡å®šä½ç½®ã«DefaultObjectï¼ˆCubeï¼‰ã‚’è¿½åŠ ã™ã‚‹
+		@param position ç”Ÿæˆä½ç½®
+		@return ç”Ÿæˆã—ãŸDefaultObject
+		*/
+		std::shared_ptr<DefaultObject> AddDefaultObject(const Vec3& position);
+
+		/*!
+		@brief é…ç½®ãƒãƒãƒ¼ã‚¸ãƒ£ãƒ¼ã‚’ç ´æ£„
+		@return ãªã—
 		*/
 		void Discard();
 
-
-
 	private:
-		//ƒRƒs[‹Ö~
+		// ã‚³ãƒ”ãƒ¼ç¦æ­¢
 		SettingManager(const SettingManager&) = delete;
 		SettingManager& operator=(const SettingManager&) = delete;
-		//ƒ€[ƒu‹Ö~
-		SettingManager(const SettingManager&&) = delete;
-		SettingManager& operator=(const SettingManager&&) = delete;
-	};
 
+		// ãƒ ãƒ¼ãƒ–ç¦æ­¢
+		SettingManager(SettingManager&&) = delete;
+		SettingManager& operator=(SettingManager&&) = delete;
+	};
 }
 //end basecross

@@ -57,7 +57,6 @@ namespace basecross
 		}
 	}
 
-
 	// シングルトン破棄
 	void SettingManager::DeleteSettingManager()
 	{
@@ -73,19 +72,44 @@ namespace basecross
 	// 初期化
 	void SettingManager::Initialize()
 	{
-
 	}
 
 	// 更新
 	void SettingManager::Update()
 	{
+		// オブジェクト生成は、エディタ操作からAddDefaultObject()を呼び出して行う。
+		// 毎フレーム生成しないよう、ここでは生成処理を行わない。
+	}
 
+	// DefaultObject（Cube）を追加
+	std::shared_ptr<DefaultObject> SettingManager::AddDefaultObject(const Vec3& position)
+	{
+		// 現在のアクティブStageを取得
+		auto& core = EngineCore::GetEngineCore();
+		auto stage = std::dynamic_pointer_cast<GameStage>(core->GetActiveStage());
+
+		// GameStageが存在しない場合は生成できない
+		if (!stage)
+		{
+			throw BaseException
+			(
+				L"アクティブなGameStageがありません",
+				L"if (!stage)",
+				L"SettingManager::AddDefaultObject()"
+			);
+		}
+
+		// Stageにオブジェクトを追加
+		auto object = stage->AddGameObject<DefaultObject>();
+		object->SetPosition(position);
+		object->SetName(L"Cube");
+
+		return object;
 	}
 
 	// 破棄
 	void SettingManager::Discard()
 	{
-
 	}
 
 }
