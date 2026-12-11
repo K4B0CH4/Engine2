@@ -6,13 +6,12 @@
 #pragma once
 #include "stdafx.h"
 
-namespace basecross 
+namespace basecross
 {
 	class DefaultObject : public BeseObject
 	{
 	private:
 		std::shared_ptr<BcPNTStaticDraw> m_draw; // ドローコンポーネント
-
 
 	public:
 		enum class ObjectMode
@@ -22,25 +21,24 @@ namespace basecross
 		};
 
 	private:
-		ObjectMode m_ObjectMode;
+		// デフォルト形状はCubeにする
+		ObjectMode m_ObjectMode = ObjectMode::Cube;
+
+		// 現在のObjectModeに対応するメッシュを設定する
+		void ApplyObjectMode();
+
 	public:
 		DefaultObject(const std::shared_ptr<Stage>& stage);
 		~DefaultObject();
 
-		void OnCreate() override; 
-		void OnUpdate(double elapsedTime) override;
+		void OnCreate() override;
 
-	ObjectMode DefaultObject::GetObjectMode() const
-	{
-		return m_ObjectMode;
-	}
+		ObjectMode GetObjectMode() const
+		{
+			return m_ObjectMode;
+		}
 
-	void DefaultObject::SetObjectMode(ObjectMode mode)
-	{
-		m_ObjectMode = mode;
-	}
-
+		void SetObjectMode(ObjectMode mode);
 	};
-
 }
 //end basecross

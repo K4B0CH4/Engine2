@@ -1,6 +1,6 @@
 /*!
 @file SettingManager.cpp
-@brief ”z’uƒ}ƒl[ƒWƒƒ[‚ÌÀ‘•
+@brief é…ç½®ãƒãƒãƒ¼ã‚¸ãƒ£ãƒ¼ã®å®Ÿè£…
 */
 
 #include "stdafx.h"
@@ -15,16 +15,16 @@ namespace basecross
 	{
 	}
 
-	// ƒVƒ“ƒOƒ‹ƒgƒ“\’z
+	// ã‚·ãƒ³ã‚°ãƒ«ãƒˆãƒ³æ§‹ç¯‰
 	std::unique_ptr<SettingManager, SettingManager::SettingManagerDeleter>& SettingManager::CreateSettingManager()
 	{
 		try
 		{
 			if (m_SettingManagerDeleter.get() == 0)
 			{
-				// ©•ª©g‚Ì\’z
+				// è‡ªåˆ†è‡ªèº«ã®æ§‹ç¯‰
 				m_SettingManagerDeleter.reset(new SettingManager());
-				// ‰Šú‰»
+				// åˆæœŸåŒ–
 				m_SettingManagerDeleter->Initialize();
 			}
 			return m_SettingManagerDeleter;
@@ -35,7 +35,7 @@ namespace basecross
 		}
 	}
 
-	// ƒVƒ“ƒOƒ‹ƒgƒ“æ“¾
+	// ã‚·ãƒ³ã‚°ãƒ«ãƒˆãƒ³å–å¾—
 	std::unique_ptr<SettingManager, SettingManager::SettingManagerDeleter>& SettingManager::GetSettingManager()
 	{
 		try
@@ -44,7 +44,7 @@ namespace basecross
 			{
 				throw BaseException
 				(
-					L"SettingManager‚ª‚Ü‚¾ì¬‚³‚ê‚Ä‚Ü‚¹‚ñ",
+					L"SettingManagerãŒã¾ã ä½œæˆã•ã‚Œã¦ã¾ã›ã‚“",
 					L"if (m_SettingManagerDeleter.get() == 0)",
 					L"SettingManager::GetSettingManager()"
 				);
@@ -58,41 +58,32 @@ namespace basecross
 	}
 
 
-	// ƒVƒ“ƒOƒ‹ƒgƒ“”jŠü
+	// ã‚·ãƒ³ã‚°ãƒ«ãƒˆãƒ³ç ´æ£„
 	void SettingManager::DeleteSettingManager()
 	{
 		if (m_SettingManagerDeleter.get())
 		{
-			// íœˆ—
+			// å‰Šé™¤å‡¦ç†
 			m_SettingManagerDeleter->Discard();
-			// ©•ª©g‚Ì”jŠü
+			// è‡ªåˆ†è‡ªèº«ã®ç ´æ£„
 			m_SettingManagerDeleter.reset();
 		}
 	}
 
-	// ‰Šú‰»
+	// åˆæœŸåŒ–
 	void SettingManager::Initialize()
 	{
-		
+
 	}
 
-	// XV
+	// æ›´æ–°
 	void SettingManager::Update()
 	{
-		auto& core = EngineCore::GetEngineCore();
-		//auto scene = core->GetScene<Scene>();
-		auto stage = core->GetActiveStage();
-
-		if (std::dynamic_pointer_cast<GameStage>(stage) == nullptr) return;
-
-		auto obj = stage->AddGameObject<DefaultObject>();
-
-		obj->SetObjectMode(DefaultObject::ObjectMode::Sphere);
-
-
+		// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ç”Ÿæˆã¯ã€æ¯ãƒ•ãƒ¬ãƒ¼ãƒ ã®æ›´æ–°å‡¦ç†ã§ã¯ãªãã€
+		// ã‚¨ãƒ‡ã‚£ã‚¿æ“ä½œã‚„å…¥åŠ›ã‚¤ãƒ™ãƒ³ãƒˆã‹ã‚‰æ˜ç¤ºçš„ã«å®Ÿè¡Œã™ã‚‹ã€‚
 	}
 
-	// ”jŠü
+	// ç ´æ£„
 	void SettingManager::Discard()
 	{
 

@@ -1,144 +1,143 @@
 /*!
 @file EngineCore.h
-@brief ƒGƒ“ƒWƒ“‚ÌƒRƒA‹@”\
+@brief ã‚¨ãƒ³ã‚¸ãƒ³ã®ã‚³ã‚¢æ©Ÿèƒ½
 */
 
 #pragma once
 #include "stdafx.h"
 
-namespace basecross{
+namespace basecross {
 	class SceneInterface;
 
 	class EngineCore
 	{
+	public:
+		// é…ç½®ãƒ¢ãƒ¼ãƒ‰ / ãƒ—ãƒ¬ã‚¤ãƒ¢ãƒ¼ãƒ‰
+		enum class GameMode
+		{
+			Place,
+			Play,
+		};
+
 	private:
 		struct EngineCoreDeleter
 		{
 			void operator()(EngineCore* p) { delete p; }
 		};
-		static std::unique_ptr<EngineCore, EngineCoreDeleter> m_EngineCore;
-		std::shared_ptr<SceneInterface> m_SceneInterface;	///< ƒV[ƒ“
-		std::weak_ptr<Stage> m_ActiveStage;
-		enum class GameMode
-		{
-			Place,//”z’uƒ‚[ƒh
-			Play,//ƒvƒŒƒCƒ‚[ƒh
-		};
 
+		static std::unique_ptr<EngineCore, EngineCoreDeleter> m_EngineCore;
+		std::shared_ptr<SceneInterface> m_SceneInterface; ///< ã‚·ãƒ¼ãƒ³
+		std::weak_ptr<Stage> m_ActiveStage;
 		GameMode m_GameMode;
+
 		EngineCore();
 		virtual ~EngineCore() {}
+
 	public:
-
-
 		/*!
-		@brief	ƒGƒ“ƒWƒ“ƒRƒA‚ğì¬
-		@return ‚È‚µ
+		@brief ã‚¨ãƒ³ã‚¸ãƒ³ã‚³ã‚¢ã‚’ä½œæˆ
+		@return ã‚¨ãƒ³ã‚¸ãƒ³ã‚³ã‚¢
 		*/
 		static std::unique_ptr<EngineCore, EngineCoreDeleter>& CreateEngineCore();
 
 		/*!
-		@brief ƒGƒ“ƒWƒ“ƒRƒA‚ğæ“¾
-		@return ƒGƒ“ƒWƒ“ƒRƒA
+		@brief ã‚¨ãƒ³ã‚¸ãƒ³ã‚³ã‚¢ã‚’å–å¾—
+		@return ã‚¨ãƒ³ã‚¸ãƒ³ã‚³ã‚¢
 		*/
 		static std::unique_ptr<EngineCore, EngineCoreDeleter>& GetEngineCore();
 
 		/*!
-		@brief ƒGƒ“ƒWƒ“ƒRƒA‚ğíœ
-		@return ‚È‚µ
+		@brief ã‚¨ãƒ³ã‚¸ãƒ³ã‚³ã‚¢ã‚’å‰Šé™¤
+		@return ãªã—
 		*/
 		static void DeleteEngineCore();
 
 		/*!
-		@brief ƒGƒ“ƒWƒ“ƒRƒA‚ğ‰Šú‰»
-		@return ‚È‚µ
+		@brief ã‚¨ãƒ³ã‚¸ãƒ³ã‚³ã‚¢ã‚’åˆæœŸåŒ–
+		@return ãªã—
 		*/
 		void Initialize();
 
 		/*!
-		@brief ƒGƒ“ƒWƒ“ƒRƒA‚ğXV
-		@return ‚È‚µ
+		@brief ã‚¨ãƒ³ã‚¸ãƒ³ã‚³ã‚¢ã‚’æ›´æ–°
+		@return ãªã—
 		*/
 		void Update();
 
 		/*!
-		@brief ƒGƒ“ƒWƒ“ƒRƒA‚ğ”jŠü
-		@return ‚È‚µ
+		@brief ã‚¨ãƒ³ã‚¸ãƒ³ã‚³ã‚¢ã‚’ç ´æ£„
+		@return ãªã—
 		*/
 		void Discard();
 
-
 		/*!
-		@brief ƒQ[ƒ€ƒ‚[ƒh‚ğİ’è
-		@param mode İ’è‚·‚éƒQ[ƒ€ƒ‚[ƒh
-		@return ‚È‚µ
+		@brief ã‚²ãƒ¼ãƒ ãƒ¢ãƒ¼ãƒ‰ã‚’è¨­å®š
+		@param mode è¨­å®šã™ã‚‹ã‚²ãƒ¼ãƒ ãƒ¢ãƒ¼ãƒ‰
+		@return ãªã—
 		*/
-		void EngineCore::SetGameMode(GameMode mode)
+		void SetGameMode(GameMode mode)
 		{
 			m_GameMode = mode;
 		}
 
 		/*!
-		@brief ƒQ[ƒ€ƒ‚[ƒh‚ğæ“¾
-		@return Œ»İ‚ÌƒQ[ƒ€ƒ‚[ƒh
-		@return ƒQ[ƒ€ƒ‚[ƒh
+		@brief ã‚²ãƒ¼ãƒ ãƒ¢ãƒ¼ãƒ‰ã‚’å–å¾—
+		@return ç¾åœ¨ã®ã‚²ãƒ¼ãƒ ãƒ¢ãƒ¼ãƒ‰
 		*/
-		GameMode EngineCore::GetGameMode() const
+		GameMode GetGameMode() const
 		{
 			return m_GameMode;
 		}
 
 		/*!
-		@brief ƒV[ƒ“‚Ìæ“¾
-		@tparam	T	ƒV[ƒ“ƒNƒ‰ƒX
-		@return	ƒV[ƒ“
+		@brief ã‚·ãƒ¼ãƒ³ã®å–å¾—
+		@tparam T ã‚·ãƒ¼ãƒ³ã‚¯ãƒ©ã‚¹
+		@return ã‚·ãƒ¼ãƒ³
 		*/
-
 		template<typename T>
 		std::shared_ptr<T> GetScene() const
 		{
-			try
+			auto ptr = std::dynamic_pointer_cast<T>(m_SceneInterface);
+			if (!ptr)
 			{
-				auto Ptr = std::dynamic_pointer_cast<T>(m_SceneInterface);
-				if (!Ptr)
-				{
-					std::wstring str = L"m_SceneInterface‚ğ";
-					str += Util::GetWSTypeName<T>();
-					str += L"Œ^‚ÌƒV[ƒ“‚ÉŒ^•ÏŠ·‚Å‚«‚Ü‚¹‚ñ";
-					throw BaseException(
-						str,
-						L"if(!dynamic_pointer_cast<T>(m_SceneInterface))",
-						L"App::GetScene<T>()"
-					);
-
-				}
-				return Ptr;
+				std::wstring message = L"m_SceneInterfaceã‚’";
+				message += Util::GetWSTypeName<T>();
+				message += L"å‹ã®ã‚·ãƒ¼ãƒ³ã«å‹å¤‰æ›ã§ãã¾ã›ã‚“";
+				throw BaseException(
+					message,
+					L"if(!dynamic_pointer_cast<T>(m_SceneInterface))",
+					L"EngineCore::GetScene<T>()"
+				);
 			}
-			catch (...)
-			{
-				throw;
-			}
+			return ptr;
 		}
 
-		void EngineCore::SetActiveStage(
-			const std::shared_ptr<Stage>& stage)
+		/*!
+		@brief ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãªStageã‚’è¨­å®š
+		@param stage è¨­å®šã™ã‚‹Stage
+		*/
+		void SetActiveStage(const std::shared_ptr<Stage>& stage)
 		{
 			m_ActiveStage = stage;
 		}
 
-		// ƒAƒNƒeƒBƒu‚ÈStage‚ğæ“¾
-		std::shared_ptr<Stage> EngineCore::GetActiveStage() const
+		/*!
+		@brief ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãªStageã‚’å–å¾—
+		@return ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãªStageã€‚å­˜åœ¨ã—ãªã„å ´åˆã¯nullptr
+		*/
+		std::shared_ptr<Stage> GetActiveStage() const
 		{
 			return m_ActiveStage.lock();
 		}
+
 	private:
-		//ƒRƒs[‹Ö~
+		// ã‚³ãƒ”ãƒ¼ç¦æ­¢
 		EngineCore(const EngineCore&) = delete;
 		EngineCore& operator=(const EngineCore&) = delete;
-		//ƒ€[ƒu‹Ö~
-		EngineCore(const EngineCore&&) = delete;
-		EngineCore& operator=(const EngineCore&&) = delete;
-	};
 
+		// ãƒ ãƒ¼ãƒ–ç¦æ­¢
+		EngineCore(EngineCore&&) = delete;
+		EngineCore& operator=(EngineCore&&) = delete;
+	};
 }
 //end basecross
