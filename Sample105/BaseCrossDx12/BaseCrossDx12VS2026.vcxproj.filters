@@ -75,6 +75,12 @@
     <ClInclude Include="BaseObject.h">
       <Filter>Engine\Object</Filter>
     </ClInclude>
+    <ClInclude Include="EditorManager.h">
+      <Filter>Engine\Manage</Filter>
+    </ClInclude>
+    <ClInclude Include="Hierarchy.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="BaseCrossDx12.rc">
@@ -119,6 +125,12 @@
     </ClCompile>
     <ClCompile Include="BaseObject.cpp">
       <Filter>Engine\Object</Filter>
+    </ClCompile>
+    <ClCompile Include="EditorManager.cpp">
+      <Filter>Engine\Manage</Filter>
+    </ClCompile>
+    <ClCompile Include="Hierarchy.cpp">
+      <Filter>Engine</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

@@ -24,9 +24,6 @@
 // Hierarchy
 #include "Hierarchy.h"
 
-// Editor
-#include "EditorManager.h"
-
 ///
 
 //個別オブジェクト等
